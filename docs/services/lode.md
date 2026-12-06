@@ -4,6 +4,12 @@
 
 **Earlier coordinated release baseline:** Lode 0.3.0, Lun 0.3.0, Typednotes 0.6.0,
 Linen 1.10.0, Liaison 0.6.0. Release files/pins/publication are parent-owned.
+Lode now uses Linen 5.2.0 to scaffold standalone Cells. A user describes the
+behavior in plain language. Lode derives the domain types, dependent guarantees
+and implementation in Lean. Linen's codecs provide the JSON boundary. Lode
+runs have a configurable 3,600-second deadline by default, with an optional
+step cap or a token budget for direct Responses API calls.
+
 For the current logical roles and stateless execution path, see
 [the implemented system architecture](../system-architecture.md) and the
 [owning repository](https://github.com/typednotes/lode).
@@ -22,7 +28,7 @@ capability: Lode names them in the graph and never sees a secret *value*.
 **Not responsible for:** holding any credential (it reaches the repository host
 and the model through `liaison`, with warrants the app mints), deciding what it
 may do (organization/session tool policy, agent selection, native authority and
-warrants bound it; fuel additionally bounds its loop), or running what it wrote
+warrants bound it), or running what it wrote
 (`lun` builds and runs it).
 
 ## 2. Dependencies

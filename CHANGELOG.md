@@ -22,6 +22,8 @@ Releases before 0.12.2 are described in their git tags (`git tag -n`) and in
 
 ### Changed
 
+- Document the Linen 5.2.0 Cell contracts, Lode authoring, and Lun hot-loading
+  available in the linked services.
 - Run hosted browser and branding checks on version tags or explicit manual runs;
   use `bash ci/check-extended.sh` for local checks.
 

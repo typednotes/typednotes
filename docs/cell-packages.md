@@ -242,6 +242,14 @@ Lode would write the source and contract. Lun would attest builds, admit variant
 using configured trust, and apply its producer protocol and runtime authority.
 Typednotes would store immutable variants and pin the selected identity in each placement.
 
+Linen 5.2.0 provides dependent contracts with proof-bearing inputs and
+results. Its standard codecs map Lean domain values to the wire format and can
+validate the proofs needed by decoded values. Lun supports operator-registered
+precompiled Cell plans. The placement and reuse design above concerns exposing
+those packages in the Typednotes app.
+[Linen Cell packages](https://github.com/typednotes/linen/blob/v5.2.0/docs/cell-packages.md),
+[Lun runtime](services/lun.md).
+
 Use a diamond DAG to measure the first stage: a body-only edit to a cell on one
 branch should rebuild that cell and its actual Lean import dependents; a
 compatible rewire should rebuild **zero cell objects**. Measure artifact hits,
