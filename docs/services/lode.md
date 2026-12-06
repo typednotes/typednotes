@@ -4,6 +4,12 @@
 
 **Earlier coordinated release baseline:** Lode 0.3.0, Lun 0.3.0, Typednotes 0.6.0,
 Linen 1.10.0, Liaison 0.6.0. Release files/pins/publication are parent-owned.
+Lode now uses Linen 5.2.0 to scaffold standalone Cells. A user describes the
+behavior in plain language. Lode derives the domain types, dependent guarantees
+and implementation in Lean. Linen's codecs provide the JSON boundary. Lode
+runs have a configurable 3,600-second deadline by default, with an optional
+step cap or a token budget for direct Responses API calls.
+
 For the current logical roles and stateless execution path, see
 [the implemented system architecture](../system-architecture.md) and the
 [owning repository](https://github.com/typednotes/lode).
@@ -22,7 +28,7 @@ capability: Lode names them in the graph and never sees a secret *value*.
 **Not responsible for:** holding any credential (it reaches the repository host
 and the model through `liaison`, with warrants the app mints), deciding what it
 may do (organization/session tool policy, agent selection, native authority and
-warrants bound it; fuel additionally bounds its loop), or running what it wrote
+warrants bound it), or running what it wrote
 (`lun` builds and runs it).
 
 ## 2. Dependencies
@@ -88,15 +94,10 @@ credential bindings. Narrowing cannot be undone by a restart or credential refre
 
 ## 5. Core types
 
-Tool arguments are parsed into typed values at the boundary where the model's
-text becomes an action (`parse, don't validate`); the loop is **total by
-construction** — `fuel` decreases structurally, so a run cannot diverge:
-
-```lean
-def run : (fuel : Nat) → … → IO Outcome
-  | 0,          _ => pure .outOfFuel
-  | .succ n,    … => …
-```
+Tool arguments are parsed into typed values at the boundary where model text
+becomes an action. Each run checks a monotonic deadline and the selected step
+or spend limit. When enabled, the deadline limits new work and shortens the
+model and local build timeouts.
 
 The `lun.json` it writes is checked by lun against the code it ships: every
 declared function **is** a function of its declared signature `A → Eff effs B`,
@@ -117,9 +118,9 @@ checking, not lode's own judgement.
 - `RuntimeInput` can emit only function `input`/`inputs` or graph `inputs`.
   The model cannot inject runtime policy, bindings, grants or credentials.
 
-**Tier 3 · Theorem:** `run` terminates — structural `fuel`, no proof obligation
-needed. `BoundedPolicy.authority_bounded` and `AuthorizedArgs.authority_bounded`
-prove actual named tool authority is bounded; narrowing is reflexive/transitive.
+**Tier 3 · Theorem:** `BoundedPolicy.authority_bounded` and
+`AuthorizedArgs.authority_bounded` prove that named tool authority is bounded.
+Narrowing is reflexive and transitive.
 The policy mutex serializes dispatch with narrowing, and metadata serialization
 prevents an acknowledged narrower list from being overwritten on restart.
 
@@ -159,8 +160,8 @@ runtime cases. Models/provider APIs in those tests are controlled local peers;
 paid-provider/OAuth conformance is not measured by them.
 
 **Tier 6 · Measure:** how reliably a real paid model drives a session to a green
-lun build remains unmeasured;
-steps and fuel exhausted per session.
+Lun build remains unmeasured. Track steps and how often sessions reach their
+configured limits.
 
 ## 8. Open questions
 
@@ -172,8 +173,6 @@ steps and fuel exhausted per session.
   hover, goals, completion, definition and diagnostics under the `lsp` permission.
   They do not require a long-lived process per session. See
   [`../graph-and-lode.md`](../graph-and-lode.md) for the closed questions and evidence.
-- **Fuel vs budget** are two caps; deriving fuel from remaining budget would
-  make one knob, at the price of coupling authority and spend.
 - **Trust-domain deployment.** Its `bash` tool runs inside the container; path
   checks do not isolate allowed processes from other sessions. Separate org/trust
   domains require process/container isolation, not merely credential-less service

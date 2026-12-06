@@ -2,9 +2,9 @@
 
 **Language:** Lean 4 + `linen` · **Repository:** [`typednotes/lun`](https://github.com/typednotes/lun)
 
-**Current integration target:** Lun 0.4.1, Linen 1.12.0, Liaison's pure 0.6.0 SDK,
-and the project-notes app with migrations 0014/0015. Publication/deployment remain
-operator-owned. The sibling [Lun user guide](https://github.com/typednotes/lun/blob/main/docs/user-guide.md)
+The current Lun source uses Linen 5.2.0 and Liaison's pure 0.6.0 SDK.
+Lun can hot-load operator-registered plans of precompiled, signed Linen Cells.
+Typednotes continues to use Lun's caller-owned state and producer API for app computations. The sibling [Lun user guide](https://github.com/typednotes/lun/blob/main/docs/user-guide.md)
 and [runtime guarantees](https://github.com/typednotes/lun/blob/main/docs/runtime-guarantees.md) are the wire/type references.
 
 ## 1. Purpose
