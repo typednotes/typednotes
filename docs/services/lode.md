@@ -4,9 +4,11 @@
 
 **Earlier coordinated release baseline:** Lode 0.3.0, Lun 0.3.0, Typednotes 0.6.0,
 Linen 1.10.0, Liaison 0.6.0. Release files/pins/publication are parent-owned.
-Lode now uses Linen 5.2.0 to scaffold standalone Cells. A user describes the
+Lode now uses Linen 5.3.0 to scaffold standalone Cells. A user describes the
 behavior in plain language. Lode derives the domain types, dependent guarantees
-and implementation in Lean. Linen's codecs provide the JSON boundary. Lode
+and implementation in Lean. Linen's codecs provide the JSON boundary. A
+standalone worker can inspect entry names and metadata in its current directory
+through separate list and stat permissions. Lode
 runs have a configurable 3,600-second deadline by default, with an optional
 step cap or a token budget for direct Responses API calls.
 

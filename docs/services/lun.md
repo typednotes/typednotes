@@ -2,9 +2,13 @@
 
 **Language:** Lean 4 + `linen` · **Repository:** [`typednotes/lun`](https://github.com/typednotes/lun)
 
-The current Lun source uses Linen 5.2.0 and Liaison's pure 0.6.0 SDK.
+The current Lun source uses Linen 5.3.0 and Liaison's pure 0.6.0 SDK.
 Lun can hot-load operator-registered plans of precompiled, signed Linen Cells.
-Typednotes continues to use Lun's caller-owned state and producer API for app computations. The sibling [Lun user guide](https://github.com/typednotes/lun/blob/main/docs/user-guide.md)
+Typednotes continues to use Lun's caller-owned state and producer API for app computations.
+Linen's narrower directory, DNS, TCP, HTTP, and PostgreSQL effects are available
+for hosts that select their corresponding interpreters. Lun's execution policy
+continues to govern the effects available to compiled app computations.
+[Linen effect contracts](https://github.com/typednotes/linen/blob/v5.3.0/Linen/Control/Monad/Effect/SPEC.md). The sibling [Lun user guide](https://github.com/typednotes/lun/blob/main/docs/user-guide.md)
 and [runtime guarantees](https://github.com/typednotes/lun/blob/main/docs/runtime-guarantees.md) are the wire/type references.
 
 ## 1. Purpose
