@@ -94,15 +94,10 @@ credential bindings. Narrowing cannot be undone by a restart or credential refre
 
 ## 5. Core types
 
-Tool arguments are parsed into typed values at the boundary where the model's
-text becomes an action (`parse, don't validate`); the loop is **total by
-construction** — `fuel` decreases structurally, so a run cannot diverge:
-
-```lean
-def run : (fuel : Nat) → … → IO Outcome
-  | 0,          _ => pure .outOfFuel
-  | .succ n,    … => …
-```
+Tool arguments are parsed into typed values at the boundary where model text
+becomes an action. Each run checks a monotonic deadline and the selected step
+or spend limit. When enabled, the deadline limits new work and shortens the
+model and local build timeouts.
 
 The `lun.json` it writes is checked by lun against the code it ships: every
 declared function **is** a function of its declared signature `A → Eff effs B`,
@@ -123,9 +118,9 @@ checking, not lode's own judgement.
 - `RuntimeInput` can emit only function `input`/`inputs` or graph `inputs`.
   The model cannot inject runtime policy, bindings, grants or credentials.
 
-**Tier 3 · Theorem:** `run` terminates — structural `fuel`, no proof obligation
-needed. `BoundedPolicy.authority_bounded` and `AuthorizedArgs.authority_bounded`
-prove actual named tool authority is bounded; narrowing is reflexive/transitive.
+**Tier 3 · Theorem:** `BoundedPolicy.authority_bounded` and
+`AuthorizedArgs.authority_bounded` prove that named tool authority is bounded.
+Narrowing is reflexive and transitive.
 The policy mutex serializes dispatch with narrowing, and metadata serialization
 prevents an acknowledged narrower list from being overwritten on restart.
 
@@ -165,8 +160,8 @@ runtime cases. Models/provider APIs in those tests are controlled local peers;
 paid-provider/OAuth conformance is not measured by them.
 
 **Tier 6 · Measure:** how reliably a real paid model drives a session to a green
-lun build remains unmeasured;
-steps and fuel exhausted per session.
+Lun build remains unmeasured. Track steps and how often sessions reach their
+configured limits.
 
 ## 8. Open questions
 
@@ -178,8 +173,6 @@ steps and fuel exhausted per session.
   hover, goals, completion, definition and diagnostics under the `lsp` permission.
   They do not require a long-lived process per session. See
   [`../graph-and-lode.md`](../graph-and-lode.md) for the closed questions and evidence.
-- **Fuel vs budget** are two caps; deriving fuel from remaining budget would
-  make one knob, at the price of coupling authority and spend.
 - **Trust-domain deployment.** Its `bash` tool runs inside the container; path
   checks do not isolate allowed processes from other sessions. Separate org/trust
   domains require process/container isolation, not merely credential-less service
