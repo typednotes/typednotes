@@ -245,7 +245,9 @@ Typednotes would store immutable variants and pin the selected identity in each 
 Linen 5.2.0 provides dependent contracts with proof-bearing inputs and
 results. Its standard codecs map Lean domain values to the wire format and can
 validate the proofs needed by decoded values. Lun supports operator-registered
-precompiled Cell plans. The placement and reuse design above concerns exposing
+precompiled Cell plans with local `.cell` archives or package directories.
+A `.cell` is an indexed ZIP with signed manifest, authoring records when
+present, and a compiled worker for one runtime target. The placement and reuse design above concerns exposing
 those packages in the Typednotes app.
 [Linen Cell packages](https://github.com/typednotes/linen/blob/v5.2.0/docs/cell-packages.md),
 [Lun runtime](services/lun.md).
