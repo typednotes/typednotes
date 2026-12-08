@@ -261,6 +261,28 @@ replaced binaries, revoked grants and incompatible restored state, as well as
 parity with the current driver's ordered outcomes. Reuse and performance gains
 have not been measured.
 
+## 6. Typednotes UI plan
+
+1. **Author and publish.** Keep Cell source in project Git, with separate
+   directories or build targets. Send descriptions to Lode’s `cell` agent and
+   Lean interfaces to its `cell-lean` agent. On approval, a trusted compiler
+   publishes the signed `.cell` variant for each configured host target. Store
+   the manifest pin and typed interface alongside the Cell’s display name.
+2. **Wire.** Let users add subjects, existing Cells, and observable operators.
+   Show ports and effect requirements from the selected contracts. Send the
+   wiring to a trusted Lean checker before adoption. For an incompatible edge,
+   propose a small conversion Cell and give Lode its Lean contract. Preserve
+   the original producer input if the result type is indexed by that input.
+3. **Lock and stage.** Resolve approved releases with Linen `Catalog.lock`.
+   Keep the exact lock and checked wiring together and stage the resolved
+   archives by manifest digest in Lun’s operator-owned store. Recheck a rewire
+   against the same workers. Compile an adapter or new Cell when needed.
+4. **Run.** Submit events to Lun for a selected plan. Use its precompiled
+   portable route for operator-registered JSON observable plans. Use its typed
+   Lean graph API when edges must carry dependent evidence. Connecting the UI
+   to deployment of checked Lean wiring and adapting graph state and scheduled
+   runs to this path are subsequent app work.
+
 Related: [implemented system architecture](system-architecture.md#24-lun-compiler-checked-artifact-service-and-bounded-executor),
 [proof strategy](proof-strategy.md), and the
 [Lun runtime guarantees](https://github.com/typednotes/lun/blob/main/docs/runtime-guarantees.md).
