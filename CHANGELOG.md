@@ -9,8 +9,11 @@ Releases before 0.12.2 are described in their git tags (`git tag -n`) and in
 
 ## [Unreleased]
 
+## [0.12.3] — 2026-12-15
+
 ### Added
 
+- Root `run.sh` menu and `run.toml` defaults for building, testing and running the local app.
 - `scripts/repo-sync.sh` checks live `origin` refs across sibling checkouts and
   supports fast-forward-only pull, pruning merged local branches, and guarded undo.
 - Set Git author identity and signing preferences across sibling checkouts with
@@ -40,3 +43,6 @@ change. See [`docs/release-0.12.2.md`](docs/release-0.12.2.md).
 
 - CI rejects unformatted code and any clippy warning on the server and browser builds.
 - Agent instructions (`AGENTS.md`) follow the agents-md standard v3.
+
+[Unreleased]: https://github.com/typednotes/typednotes/compare/v0.12.3...HEAD
+[0.12.3]: https://github.com/typednotes/typednotes/compare/v0.12.2...v0.12.3

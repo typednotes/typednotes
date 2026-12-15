@@ -55,6 +55,9 @@ Dockerfile            `dx bundle` → the `web` server binary + `public/`
 
 ## Develop
 
+Use `./run.sh` for the local task menu or `./run.sh --help` for commands and
+defaults from [`run.toml`](run.toml).
+
 Start with the [implemented system architecture](https://github.com/typednotes/typednotes/blob/main/docs/system-architecture.md)
 for component/service responsibilities, SVG diagrams, execution and authority
 flows, deployment shapes and references to related systems and research.

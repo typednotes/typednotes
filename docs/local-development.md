@@ -4,6 +4,10 @@ The complete Dioxus frontend and API can run on your laptop while Liaison,
 Secrets, Lode and Lun run remotely. Hot reload is local; connection calls and
 notebook executions still use the real services and their permission checks.
 
+Use [`./run.sh`](../run.sh) for the local build, test and example menu. Run
+`./run.sh --help` to list targets and defaults from [`run.toml`](../run.toml),
+or `./run.sh --dry-run examples local` to preview the app launch.
+
 ## Start the app
 
 Install the Dioxus 0.7 CLI and a Rust toolchain with the

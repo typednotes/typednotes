@@ -1,0 +1,17 @@
+# Project tasks. Use single-line literal strings. Inline comments appear in help.
+[build]
+default = 'bundle'
+bundle = 'dx bundle -p web --web --release' # Build the production web bundle locally.
+server = 'cargo check -p web --features server' # Type-check the server target.
+wasm = 'cargo check -p web --features web --target wasm32-unknown-unknown' # Type-check the browser target.
+
+[test]
+default = 'api'
+api = 'cargo test -p api --features server --lib' # Run the API library tests.
+release-gate = 'bash ci/test-require-main-ci.sh' # Offline release gate regressions.
+workflow-policy = 'python3 ci/test-workflow-policy.py' # Test the workflow policy; requires PyYAML.
+logo = 'python3 scripts/test_logo.py' # Check the logo; requires fontTools, Fira Code and rsvg.
+
+[examples]
+default = 'local'
+local = 'bash scripts/dev.sh' # Start the local app; see README.md for the development database.
