@@ -11,6 +11,7 @@ Releases before 0.12.2 are described in their git tags (`git tag -n`) and in
 
 ### Added
 
+- Root `run.sh` menu and `run.toml` defaults for building, testing and running the local app.
 - `scripts/repo-sync.sh` checks live `origin` refs across sibling checkouts and
   supports fast-forward-only pull, pruning merged local branches, and guarded undo.
 - Set Git author identity and signing preferences across sibling checkouts with
